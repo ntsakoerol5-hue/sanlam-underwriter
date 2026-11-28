@@ -41,6 +41,7 @@ function showWorkspace(profile, user) {
     mini.querySelector("strong").textContent = name;
     mini.querySelector("small").textContent = access.label;
     mini.querySelector(".avatar").textContent = name.split(/\\s+/).map(part=>part[0]).slice(0,2).join("").toUpperCase();
+    mini.querySelector(".signout-btn")?.remove();
     const signOut = document.createElement("button");
     signOut.className = "signout-btn";
     signOut.type = "button";
