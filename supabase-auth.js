@@ -76,6 +76,17 @@ async function loadStaffSession(session) {
   }
   showWorkspace(profile, session.user);
 }
+document.getElementById("googleLoginBtn").addEventListener("click", async () => {
+  loginMessage.textContent = "Redirecting to Google…";
+  const { error } = await supabaseClient.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: window.location.origin + window.location.pathname,
+      queryParams: { prompt: "select_account" }
+    }
+  });
+  if (error) loginMessage.textContent = "Google sign-in could not start: " + error.message;
+});
 loginForm.addEventListener("submit", async event => {
   event.preventDefault();
   const button = loginForm.querySelector("button[type=submit]");
