@@ -188,6 +188,18 @@ create policy "authenticated staff can append audit events" on public.audit_log
 for insert to authenticated
 with check (actor_id = auth.uid());
 
+-- SQL privileges are required in addition to RLS policies.
+-- These grants permit authenticated requests to reach the tables; RLS remains the row-level gate.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.profiles to authenticated;
+grant select, insert, update, delete on public.applications to authenticated;
+grant select, insert on public.application_notes to authenticated;
+grant select, insert, update, delete on public.policies to authenticated;
+grant select, insert, update, delete on public.claims to authenticated;
+grant select, insert, update, delete on public.finance_entries to authenticated;
+grant select, insert on public.audit_log to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
 -- IMPORTANT: do not expose service-role keys in browser code.
 -- Provision the first administrator manually from a trusted server-side process:
 -- 1) Create the user in Supabase Auth.
