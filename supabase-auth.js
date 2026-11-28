@@ -64,7 +64,8 @@ async function loadStaffSession(session) {
     .eq("id", session.user.id)
     .maybeSingle();
   if (error) {
-    showLogin("Could not verify your staff profile. Check that the database schema has been applied and try again.");
+    const detail = [error.message, error.code ? "Code: " + error.code : ""].filter(Boolean).join(" · ");
+    showLogin("Staff profile lookup failed: " + detail + ". Check that the Supabase schema and profile permissions are configured.");
     console.error("Staff profile lookup failed:", error);
     return;
   }
